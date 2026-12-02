@@ -17,9 +17,6 @@ export function RenameTool({ initialFiles }: { initialFiles?: File[] }) {
 
   const rows = planRenames(files, name, extension)
   const sample = name.trim() === '' ? 'name' : name.trim()
-  const converting = rows.some(
-    (row) => row.conversion.kind === 'image' || row.conversion.kind === 'pdf',
-  )
 
   async function saveAll() {
     setBusy(true)
@@ -102,24 +99,19 @@ export function RenameTool({ initialFiles }: { initialFiles?: File[] }) {
               </div>
             </div>
 
-            <p className="mt-2.5 text-[11px] text-muted">
+            <p className="mt-2.5 text-xs text-muted">
               {name.trim() === ''
                 ? 'Leave empty to preserve existing base names.'
                 : files.length > 1
                   ? `Batches are numbered sequentially: ${sample}-1, ${sample}-2, etc.`
                   : 'Keeps its current extension unless an override is specified.'}
             </p>
-            <p className="mt-1 text-[11px] text-faint">
-              {converting
-                ? 'Converting image formats or image to PDF redraws contents via Canvas. Output extensions determine formatting.'
-                : 'Changing extensions will trigger format conversion when supported by client-side tools.'}
-            </p>
           </section>
 
           <section className="border border-line bg-surface">
             <header className="border-b border-line px-4 py-2.5">
               <h2 className="text-xs font-medium text-ink">Preview Plan</h2>
-              <p className="font-mono text-[11px] text-faint">
+              <p className="font-mono text-xs text-faint">
                 Files download under their target names.
               </p>
             </header>
@@ -142,19 +134,19 @@ export function RenameTool({ initialFiles }: { initialFiles?: File[] }) {
                             name={row.row.original}
                             blob={row.row.file}
                           />
-                          <span className="break-all font-mono text-[11px]">{row.row.original}</span>
+                          <span className="break-all font-mono text-xs">{row.row.original}</span>
                         </div>
                       </td>
                       <td className="px-4 py-2 align-middle">
-                        <span className="break-all font-mono text-[11px] font-medium text-ink">{row.next}</span>
+                        <span className="break-all font-mono text-xs font-medium text-ink">{row.next}</span>
                         {(row.conversion.kind === 'image' ||
                           row.conversion.kind === 'pdf') && (
-                          <span className="ml-2 bg-good-soft px-1.5 py-0.2 font-mono text-[10px] font-medium text-good border border-line">
+                          <span className="ml-2 bg-good-soft px-1.5 py-0.2 font-mono text-[12px] font-medium text-good border border-line">
                             converts
                           </span>
                         )}
                         {row.note && (
-                          <p className="mt-0.5 text-[11px] text-warn">{row.note}</p>
+                          <p className="mt-0.5 text-xs text-warn">{row.note}</p>
                         )}
                       </td>
                       <td className="px-4 py-2 text-right">

@@ -39,7 +39,7 @@ layout. A faithful Word to PDF needs LibreOffice, so that stays server work.
 
 ```sh
 npm install     # install dependencies, run once after cloning
-npm run dev     # start the dev server at http://localhost:5173
+npm run dev     # start the frontend and the PDF API together
 npm run build   # type-check and build for production
 npm run lint    # check code for mistakes
 npm test        # run the unit tests

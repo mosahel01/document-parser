@@ -122,7 +122,7 @@ export function MobileNavigation({
               setOpen(false)
               onOpenSearch()
             }}
-            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-surface px-3 py-3 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-surface px-3 py-3 text-[13.5px] text-muted transition-colors hover:border-accent hover:text-ink"
           >
             <svg
               viewBox="0 0 24 24"
@@ -168,7 +168,7 @@ export function MobileNavigation({
                               : 'hover:bg-sunk'
                           }`}
                         >
-                          <span className="text-sm font-semibold text-ink">
+                          <span className="text-[13.5px] font-semibold text-ink">
                             {item.label}
                           </span>
                           <span className="text-[11px] text-muted">
@@ -183,18 +183,6 @@ export function MobileNavigation({
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col gap-2 border-t border-line pt-5">
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false)
-                onSelectTool('home')
-              }}
-              className="w-full cursor-pointer rounded-md bg-accent px-4 py-3 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
-            >
-              Browse all tools
-            </button>
-          </div>
         </div>
       )}
     </>

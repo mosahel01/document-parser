@@ -7,7 +7,7 @@ const PAGE_HEIGHT = 841.89
 const MARGIN = 56
 
 const BODY_SIZE = 11
-const HEADING_SIZE = 16
+const HEADING_SIZES = [BODY_SIZE, 22, 18, 15, 13, 12, 11]
 const LINE_HEIGHT = 1.45
 
 /** Characters with a typographic form that Helvetica can write more plainly. */
@@ -132,7 +132,10 @@ export async function blocksToPdf(blocks: DocxBlock[]): Promise<Blob> {
       : [{ text: 'This document has no text to render.', level: 0, list: false }]
 
   for (const block of paragraphs) {
-    const size = block.level > 0 ? HEADING_SIZE : BODY_SIZE
+    const size =
+      block.level > 0
+        ? HEADING_SIZES[Math.min(block.level, HEADING_SIZES.length - 1)]
+        : BODY_SIZE
     const font = block.level > 0 ? heading : body
     const prefix = block.list ? '- ' : ''
 

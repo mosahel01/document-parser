@@ -38,8 +38,15 @@ export type HomeOperation = BaseOperation &
     | { tool: 'crop' }
     | { tool: 'number' }
     | { tool: 'watermark' }
+    | { tool: 'signPdf' }
     | { tool: 'toImages' }
     | { tool: 'imagesToPdf' }
+    | { tool: 'pdfToExcel' }
+    | { tool: 'ocrPdf' }
+    | { tool: 'htmlToPdf' }
+    | { tool: 'pdfToPowerPoint' }
+    | { tool: 'unlockPdf' }
+    | { tool: 'redactPdf' }
     | { tool: 'word'; mode: 'read' | 'toPdf' | 'fromPdf' }
     | { tool: 'zip'; mode: 'create' | 'open' }
     | { tool: 'gzip'; mode: 'compress' | 'decompress' }
@@ -66,6 +73,12 @@ const KIND_NAMES: Record<FileKind, [one: string, many: string]> = {
 function extensionOf(name: string): string {
   const dot = name.lastIndexOf('.')
   return dot <= 0 ? '' : name.slice(dot + 1).toLowerCase()
+}
+
+/** HTML is plain text, but its own PDF path is worth offering by name. */
+function isHtmlName(name: string): boolean {
+  const extension = extensionOf(name)
+  return extension === 'html' || extension === 'htm'
 }
 
 /**
@@ -224,15 +237,51 @@ export function operationsFor(group: FileGroup): HomeOperation[] {
               files,
             },
             {
+              tool: 'signPdf',
+              label: 'Sign',
+              hint: 'Upload a signature photo, remove the background, and stamp it on a page.',
+              files,
+            },
+            {
               tool: 'toImages',
               label: 'Save pages as images',
               hint: 'JPG or PNG, one picture per page.',
               files,
             },
             {
+              tool: 'pdfToExcel',
+              label: 'Turn into a spreadsheet',
+              hint: 'Rebuild rows and columns from the text, then save an .xlsx file.',
+              files,
+            },
+            {
+              tool: 'ocrPdf',
+              label: 'OCR scanned pages',
+              hint: 'Add an invisible text layer so a scan becomes searchable. English, up to 20 pages.',
+              files,
+            },
+            {
+              tool: 'pdfToPowerPoint',
+              label: 'Turn into PowerPoint',
+              hint: 'Convert each page into a 16:9 .pptx slide.',
+              files,
+            },
+            {
               tool: 'convert',
               label: 'Convert',
               hint: 'Word, HTML, Markdown, or text. The words only.',
+              files,
+            },
+            {
+              tool: 'unlockPdf',
+              label: 'Unlock',
+              hint: 'Remove password protection. Owner-locked PDFs are handled in the browser.',
+              files,
+            },
+            {
+              tool: 'redactPdf',
+              label: 'Redact',
+              hint: 'Permanently black out sensitive text and graphics.',
               files,
             },
           ]
@@ -257,8 +306,21 @@ export function operationsFor(group: FileGroup): HomeOperation[] {
           ]
         : []
 
-    case 'text':
+    case 'text': {
+      const html =
+        files.length === 1 && isHtmlName(files[0].name)
+          ? [
+              {
+                tool: 'htmlToPdf' as const,
+                label: 'HTML to PDF',
+                hint: 'Keep the headings, paragraphs, and lists. CSS layout and images need the print view.',
+                files,
+              },
+            ]
+          : []
+
       return [
+        ...html,
         {
           tool: 'replace',
           label: 'Find and replace',
@@ -272,6 +334,7 @@ export function operationsFor(group: FileGroup): HomeOperation[] {
           files,
         },
       ]
+    }
 
     case 'zip':
       return files.length === 1
@@ -319,6 +382,9 @@ export function missingActionNote(group: FileGroup): string | null {
 
   if (kind === 'docx' && files.length > 1) {
     return 'Converting a Word file works one document at a time. Pick one, or use the whole batch below.'
+  }
+  if (kind === 'text' && files.length > 1 && files.every((file) => isHtmlName(file.name))) {
+    return 'HTML to PDF works one file at a time.'
   }
   if (kind === 'image' && files.length > 1) {
     return 'Cropping, resizing, and rotating work one photo at a time. Converting takes the whole set.'

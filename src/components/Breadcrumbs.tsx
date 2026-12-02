@@ -7,7 +7,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="mb-4 flex flex-wrap items-center gap-1.5 text-[11px] text-faint"
+      className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-faint"
     >
       {items.map((item, index) => {
         const isLast = index === items.length - 1

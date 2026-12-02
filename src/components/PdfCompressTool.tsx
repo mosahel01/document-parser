@@ -100,7 +100,7 @@ export function PdfCompressTool({ initialFiles }: { initialFiles?: File[] }) {
                 <p className="truncate text-xs font-medium text-ink">
                   {file.name}
                 </p>
-                <p className="font-mono text-[11px] text-faint">{formatSize(file.size)}</p>
+                <p className="font-mono text-xs text-faint">{formatSize(file.size)}</p>
               </div>
             </div>
             <button
@@ -171,13 +171,6 @@ export function PdfCompressTool({ initialFiles }: { initialFiles?: File[] }) {
               </button>
             )}
           </div>
-
-          <p className="mt-3 text-[11px] text-muted">
-            This rebuilds every page as a picture, which is what makes the file
-            smaller. Text stops being selectable, and links, forms, and
-            bookmarks are lost. If the rebuilt copy is not smaller, the original
-            is kept.
-          </p>
         </section>
       )}
 
@@ -194,7 +187,7 @@ export function PdfCompressTool({ initialFiles }: { initialFiles?: File[] }) {
               <h2 className="text-xs font-medium text-ink">
                 {result.keptOriginal ? 'The original is already smaller' : 'Compressed'}
               </h2>
-              <p className="font-mono text-[11px] text-muted">
+              <p className="font-mono text-xs text-muted">
                 {formatSize(result.originalSize)} → {formatSize(result.blob.size)}{' '}
                 <span className="text-good font-sans font-medium">({saved(result)})</span>
               </p>
@@ -202,7 +195,7 @@ export function PdfCompressTool({ initialFiles }: { initialFiles?: File[] }) {
           </header>
           <div className="p-4">
             <PdfPreview blob={result.blob} title={result.name} />
-            <p className="mt-2 text-[11px] text-faint">
+            <p className="mt-2 text-xs text-faint">
               {result.keptOriginal
                 ? 'The rebuilt copy was larger, so this preview and download are the original file.'
                 : 'Check the preview before saving. Small text may look softer at a low resolution.'}

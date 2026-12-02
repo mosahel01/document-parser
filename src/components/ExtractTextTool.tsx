@@ -95,7 +95,7 @@ export function ExtractTextTool({ initialFiles }: { initialFiles?: File[] }) {
             </div>
             <div>
               <p className="text-xs font-medium text-ink">{file.name}</p>
-              <p className="text-[11px] text-faint">
+              <p className="text-xs text-faint">
                 {(file.size / 1024).toFixed(1)} KB
               </p>
             </div>
@@ -120,7 +120,7 @@ export function ExtractTextTool({ initialFiles }: { initialFiles?: File[] }) {
       {error && (
         <div className="border border-bad/30 bg-bad-soft p-4 text-xs text-bad">
           <p className="font-medium">Extraction error</p>
-          <p className="mt-1 font-mono text-[11px] opacity-90">{error}</p>
+          <p className="mt-1 font-mono text-xs opacity-90">{error}</p>
         </div>
       )}
 

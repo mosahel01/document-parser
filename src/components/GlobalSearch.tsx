@@ -98,7 +98,7 @@ export function GlobalSearch({
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-lg">
+      <div className="flex w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-line bg-paper shadow-lg">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
           <svg
             viewBox="0 0 24 24"
@@ -179,7 +179,7 @@ export function GlobalSearch({
                           <span className="truncate text-sm font-semibold text-ink">
                             {tool.title}
                           </span>
-                          <span className="rounded-full bg-sunk px-2 py-0.5 text-[10px] font-medium text-muted">
+                          <span className="rounded-full bg-sunk px-2 py-0.5 text-[12px] font-medium text-muted">
                             {tool.category}
                           </span>
                         </div>

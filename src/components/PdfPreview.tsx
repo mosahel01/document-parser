@@ -20,7 +20,7 @@ export function PdfPreview({ blob, title = 'Preview' }: PdfPreviewProps) {
       <iframe
         src={url}
         title={title}
-        className="absolute inset-0 h-full w-full border border-line bg-surface"
+        className="absolute inset-0 h-full w-full bg-surface"
       />
     </div>
   )

@@ -19,7 +19,6 @@ const OUTPUT_META: Record<ServerPdfToolId, { suffix: string; ext: string; isPdf:
   repairPdf: { suffix: '-repaired', ext: 'pdf', isPdf: true, action: 'Repair PDF' },
   redactPdf: { suffix: '-redacted', ext: 'pdf', isPdf: true, action: 'Redact PDF' },
   pdfToPowerPoint: { suffix: '', ext: 'pptx', isPdf: false, action: 'Convert to PowerPoint' },
-  pdfToExcel: { suffix: '', ext: 'xlsx', isPdf: false, action: 'Convert to Excel' },
 }
 
 export function ServerPdfTool({ toolId, title, description, category }: ServerPdfToolProps) {

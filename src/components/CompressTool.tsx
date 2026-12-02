@@ -179,7 +179,7 @@ export function CompressTool({
             <h2 className="text-xs font-medium text-ink">
               {rows.length} {rows.length === 1 ? 'file' : 'files'} processed
             </h2>
-            <p className="font-mono text-[11px] text-faint">
+            <p className="font-mono text-xs text-faint">
               Each file is downloaded independently under its preserved name.
             </p>
           </header>
@@ -193,7 +193,7 @@ export function CompressTool({
                 <span className="min-w-0 flex-1 truncate font-medium text-ink">
                   {row.name}
                 </span>
-                <span className="shrink-0 font-mono text-[11px] text-faint">
+                <span className="shrink-0 font-mono text-xs text-faint">
                   {formatSize(row.file.size)} → {formatSize(row.blob.size)}
                 </span>
                 <button

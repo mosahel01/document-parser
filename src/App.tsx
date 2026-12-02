@@ -21,9 +21,15 @@ import { WordTool } from './components/WordTool'
 import { JsonTool } from './components/JsonTool'
 import { ExtractTextTool } from './components/ExtractTextTool'
 import { ServerPdfTool } from './components/ServerPdfTool'
+import { PdfToExcelTool } from './components/PdfToExcelTool'
+import { HtmlToPdfTool } from './components/HtmlToPdfTool'
+import { OcrPdfTool } from './components/OcrPdfTool'
 import type { HomeOperation } from './tools/fileKind'
 
 // Lazy-loaded PDF tools to keep initial bundle light
+const ScanToPdfTool = lazy(() =>
+  import('./components/ScanToPdfTool').then((m) => ({ default: m.ScanToPdfTool })),
+)
 const PdfTool = lazy(() =>
   import('./components/PdfTool').then((module) => ({ default: module.PdfTool })),
 )
@@ -52,6 +58,11 @@ const PdfWatermarkTool = lazy(() =>
     default: module.PdfWatermarkTool,
   })),
 )
+const PdfSignTool = lazy(() =>
+  import('./components/PdfSignTool').then((module) => ({
+    default: module.PdfSignTool,
+  })),
+)
 const PdfToImagesTool = lazy(() =>
   import('./components/PdfImagesTool').then((module) => ({
     default: module.PdfToImagesTool,
@@ -60,6 +71,21 @@ const PdfToImagesTool = lazy(() =>
 const ImagesToPdfTool = lazy(() =>
   import('./components/PdfImagesTool').then((module) => ({
     default: module.ImagesToPdfTool,
+  })),
+)
+const PdfUnlockTool = lazy(() =>
+  import('./components/PdfUnlockTool').then((module) => ({
+    default: module.PdfUnlockTool,
+  })),
+)
+const PdfRedactTool = lazy(() =>
+  import('./components/PdfRedactTool').then((module) => ({
+    default: module.PdfRedactTool,
+  })),
+)
+const PdfToPptxTool = lazy(() =>
+  import('./components/PdfToPptxTool').then((module) => ({
+    default: module.PdfToPptxTool,
   })),
 )
 
@@ -312,11 +338,23 @@ const tools = {
       </svg>
     ),
   },
+  scanToPdf: {
+    label: 'Scan to PDF',
+    title: 'Scan to PDF',
+    blurb: 'Capture photos or upload images, adjust crop, rotation, and scan preset per page, then assemble a PDF entirely in your browser.',
+    category: 'PDF Tools',
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+        <circle cx="12" cy="13" r="4" />
+      </svg>
+    ),
+  },
   unlockPdf: {
     label: 'Unlock PDF',
     title: 'Unlock PDF',
-    blurb: 'Remove password protection from a PDF on the server.',
-    category: 'PDF Tools',
+    blurb: 'Remove password protection from a PDF. Owner-locked PDFs are handled instantly in the browser; user-password PDFs use the server.',
+    category: 'PDF',
     icon: (
       <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7">
         <rect x="3" y="11" width="18" height="11" rx="2" />
@@ -338,9 +376,9 @@ const tools = {
   },
   signPdf: {
     label: 'Sign PDF',
-    title: 'Sign PDF',
-    blurb: 'Stamp a signature onto a PDF page.',
-    category: 'PDF Tools',
+    title: 'Sign a PDF',
+    blurb: 'Upload a photo of your signature. The white background is removed automatically. Adjust colour, contrast, saturation, and opacity, then drag it onto any page of the PDF.',
+    category: 'PDF',
     icon: (
       <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7">
         <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
@@ -392,6 +430,31 @@ const tools = {
       </svg>
     ),
   },
+  htmlToPdf: {
+    label: 'HTML to PDF',
+    title: 'HTML to PDF',
+    blurb:
+      'Turn an HTML file into a PDF with its headings, paragraphs, and lists intact. For the exact CSS layout, use the browser print view.',
+    category: 'Documents',
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </svg>
+    ),
+  },
+  ocrPdf: {
+    label: 'OCR PDF',
+    title: 'OCR PDF',
+    blurb:
+      'Read scanned pages with English OCR and add an invisible text layer, so the PDF becomes searchable without changing how it looks.',
+    category: 'PDF',
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7">
+        <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8h10M7 12h6M7 16h8" />
+      </svg>
+    ),
+  },
 } satisfies Record<string, Tool>
 
 type ToolId = keyof typeof tools
@@ -408,15 +471,19 @@ const navCategories: NavCategory[] = [
       </svg>
     ),
     items: [
-      { id: 'merge', label: 'Merge', desc: 'Combine several PDFs into one' },
-      { id: 'extract', label: 'Extract / split', desc: 'Pick pages or split into files' },
-      { id: 'organize', label: 'Organize pages', desc: 'Reorder, rotate, delete, copy' },
-      { id: 'compressPdf', label: 'Compress', desc: 'Shrink scanned PDFs' },
-      { id: 'crop', label: 'Crop margins', desc: 'Trim page edges' },
-      { id: 'number', label: 'Page numbers', desc: 'Add numbers to pages' },
-      { id: 'watermark', label: 'Watermark', desc: 'Stamp text on every page' },
-      { id: 'toImages', label: 'PDF → images', desc: 'Export pages as JPG or PNG' },
-      { id: 'imagesToPdf', label: 'Images → PDF', desc: 'Photos into a PDF document' },
+      { id: 'merge', label: 'Merge' },
+      { id: 'extract', label: 'Extract / split' },
+      { id: 'organize', label: 'Organize pages' },
+      { id: 'compressPdf', label: 'Compress' },
+      { id: 'crop', label: 'Crop margins' },
+      { id: 'number', label: 'Page numbers' },
+      { id: 'watermark', label: 'Watermark' },
+      { id: 'signPdf', label: 'Sign PDF' },
+      { id: 'toImages', label: 'PDF → images' },
+      { id: 'imagesToPdf', label: 'Images → PDF' },
+      { id: 'unlockPdf', label: 'Unlock PDF' },
+      { id: 'redactPdf', label: 'Redact PDF' },
+      { id: 'ocrPdf', label: 'OCR PDF' },
     ],
   },
   {
@@ -430,9 +497,9 @@ const navCategories: NavCategory[] = [
       </svg>
     ),
     items: [
-      { id: 'image', label: 'Edit photo', desc: 'Crop, resize, rotate one image' },
-      { id: 'convert', label: 'Convert', desc: 'PNG, JPG, WebP, or PDF' },
-      { id: 'imagesToPdf', label: 'Images → PDF', desc: 'Several photos into one PDF' },
+      { id: 'image', label: 'Edit photo' },
+      { id: 'convert', label: 'Convert' },
+      { id: 'imagesToPdf', label: 'Images → PDF' },
     ],
   },
   {
@@ -446,10 +513,12 @@ const navCategories: NavCategory[] = [
       </svg>
     ),
     items: [
-      { id: 'word', label: 'Word (.docx)', desc: 'Read or convert .docx files' },
-      { id: 'convert', label: 'Convert files', desc: 'Between PDF, Word, text, HTML' },
-      { id: 'extractText', label: 'Extract text', desc: 'Extract words into plain text' },
-      { id: 'replace', label: 'Find & replace', desc: 'Change text across many files' },
+      { id: 'word', label: 'Word (.docx)' },
+      { id: 'convert', label: 'Convert files' },
+      { id: 'pdfToExcel', label: 'PDF to Excel' },
+      { id: 'htmlToPdf', label: 'HTML to PDF' },
+      { id: 'extractText', label: 'Extract text' },
+      { id: 'replace', label: 'Find & replace' },
     ],
   },
   {
@@ -464,9 +533,9 @@ const navCategories: NavCategory[] = [
       </svg>
     ),
     items: [
-      { id: 'zip', label: 'Zip / unzip', desc: 'Pack or unpack zip archives' },
-      { id: 'gzip', label: 'Gzip (.gz)', desc: 'Compress or decompress .gz files' },
-      { id: 'rename', label: 'Batch rename', desc: 'Rename files in sequence' },
+      { id: 'zip', label: 'Zip / unzip' },
+      { id: 'gzip', label: 'Gzip (.gz)' },
+      { id: 'rename', label: 'Batch rename' },
     ],
   },
   {
@@ -479,11 +548,11 @@ const navCategories: NavCategory[] = [
       </svg>
     ),
     items: [
-      { id: 'extractText', label: 'Extract text', desc: 'Pull text from PDF, DOCX, TXT' },
-      { id: 'extract', label: 'Extract pages', desc: 'Extract selected pages from PDF' },
-      { id: 'toImages', label: 'PDF to images', desc: 'Render pages as JPG or PNG' },
-      { id: 'zip', label: 'Extract zip', desc: 'Unpack files from archive' },
-      { id: 'replace', label: 'Find & replace', desc: 'Search and replace in text files' },
+      { id: 'extractText', label: 'Extract text' },
+      { id: 'extract', label: 'Extract pages' },
+      { id: 'toImages', label: 'PDF to images' },
+      { id: 'zip', label: 'Extract zip' },
+      { id: 'replace', label: 'Find & replace' },
     ],
   },
   {
@@ -497,10 +566,10 @@ const navCategories: NavCategory[] = [
       </svg>
     ),
     items: [
-      { id: 'jsonFormatter', label: 'JSON Formatter', desc: 'Format, validate, minify JSON' },
-      { id: 'replace', label: 'Find & replace', desc: 'Batch regex find and replace' },
-      { id: 'gzip', label: 'Gzip compressor', desc: 'RFC 1952 stream compression' },
-      { id: 'rename', label: 'Batch renamer', desc: 'Sequence numbering & extension conversion' },
+      { id: 'jsonFormatter', label: 'JSON Formatter' },
+      { id: 'replace', label: 'Find & replace' },
+      { id: 'gzip', label: 'Gzip compressor' },
+      { id: 'rename', label: 'Batch renamer' },
     ],
   },
 ]
@@ -562,6 +631,14 @@ const searchableTools: SearchableTool[] = [
     description: 'Stamp diagonal text watermark across every page.',
     keywords: ['watermark', 'stamp', 'text', 'pdf', 'overlay'],
     icon: tools.watermark.icon,
+  },
+  {
+    id: 'signPdf',
+    title: 'Sign PDF',
+    category: 'PDF',
+    description: 'Upload a signature photo, remove its background, style it, and stamp it onto a PDF page.',
+    keywords: ['sign', 'signature', 'pdf', 'stamp', 'handwritten', 'esign'],
+    icon: tools.signPdf.icon,
   },
   {
     id: 'toImages',
@@ -650,6 +727,38 @@ const searchableTools: SearchableTool[] = [
     description: 'Validate, format, indent (2/4/tab), minify, and sort keys in JSON.',
     keywords: ['json', 'formatter', 'beautify', 'minify', 'validate', 'syntax', 'sort keys'],
     icon: tools.jsonFormatter.icon,
+  },
+  {
+    id: 'pdfToExcel',
+    title: 'PDF to Excel',
+    category: 'Documents',
+    description: 'Rebuild tables from a PDF text layer and download them as an .xlsx workbook.',
+    keywords: ['pdf to excel', 'xlsx', 'spreadsheet', 'table', 'ocr', 'extract rows'],
+    icon: tools.pdfToExcel.icon,
+  },
+  {
+    id: 'htmlToPdf',
+    title: 'HTML to PDF',
+    category: 'Documents',
+    description: 'Turn an HTML file into a PDF with its words and structure, or print the exact page layout.',
+    keywords: ['html to pdf', 'web page to pdf', 'website to pdf', 'htm', 'print to pdf'],
+    icon: tools.htmlToPdf.icon,
+  },
+  {
+    id: 'ocrPdf',
+    title: 'OCR PDF',
+    category: 'PDF',
+    description: 'Recognise scanned pages in English and add an invisible text layer for search and copy.',
+    keywords: ['ocr pdf', 'searchable pdf', 'scan text', 'tesseract', 'scanned pdf', 'recognise text'],
+    icon: tools.ocrPdf.icon,
+  },
+  {
+    id: 'scanToPdf',
+    title: 'Scan to PDF',
+    category: 'PDF Tools',
+    description: 'Capture photos or upload images, adjust crop, rotation, and scan preset per page, then assemble a PDF in your browser.',
+    keywords: ['scan', 'scan to pdf', 'camera', 'capture', 'photo', 'image to pdf', 'document scan', 'webcam'],
+    icon: tools.scanToPdf.icon,
   },
 ]
 
@@ -758,13 +867,22 @@ export default function App() {
         )
       case 'rename':
         return <RenameTool initialFiles={files} />
-      case 'unlockPdf':
-      case 'protectPdf':
+      case 'pdfToExcel':
+        return <PdfToExcelTool initialFiles={files} />
+      case 'htmlToPdf':
+        return <HtmlToPdfTool initialFiles={files} />
+      case 'ocrPdf':
+        return <OcrPdfTool initialFiles={files} />
       case 'signPdf':
-      case 'repairPdf':
+        return <PdfSignTool initialFiles={files} />
+      case 'unlockPdf':
+        return <PdfUnlockTool initialFiles={files} />
       case 'redactPdf':
+        return <PdfRedactTool initialFiles={files} />
       case 'pdfToPowerPoint':
-      case 'pdfToExcel': {
+        return <PdfToPptxTool initialFiles={files} />
+      case 'protectPdf':
+      case 'repairPdf': {
         const current = tools[active]
         return (
           <ServerPdfTool
@@ -776,6 +894,8 @@ export default function App() {
           />
         )
       }
+      case 'scanToPdf':
+        return <ScanToPdfTool />
       case 'replace':
         return <ReplaceTool initialFiles={files} />
       case 'jsonFormatter':
@@ -806,7 +926,7 @@ export default function App() {
       {active === 'home' ? (
         <main className="flex-1">{renderTool()}</main>
       ) : (
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-10 pt-8 sm:px-6 lg:px-8 lg:pt-10">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-2.5 pb-6 pt-4 sm:px-6 sm:pb-10 sm:pt-8 lg:px-8 lg:pt-10">
           <ToolHeader
             title={tool.title}
             description={tool.blurb}

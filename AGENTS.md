@@ -29,6 +29,18 @@ its files to an existing tool through `initialFiles` and `initialMode`. The tabs
 stay as direct shortcuts; they are derived from the same tool object, so a tab
 can never point at a tool that is not there.
 
+### Other file sources
+
+`FileDrop` keeps the drop zone minimal: a file input with an **Import from**
+control beside it, which opens Google Drive, Dropbox, and URL choices. All three
+are read in the browser and handed to the tool as ordinary `File` objects, so the
+privacy promise still holds: no copy passes through our server. URL import is a
+plain `fetch` and needs the remote site to allow cross-origin reads; when it
+cannot, the error says so instead of pretending to upload. The Drive and Dropbox
+buttons need public app credentials — see `.env.example` for the three Vite
+variables. Without them the buttons stay visible but explain what a deployment
+must set, which is more useful than a fake “Premium” gate.
+
 ### Rename semantics
 
 Renaming means *setting the target name*: `abc.pdf` becomes `xyz.pdf` because the
@@ -155,6 +167,51 @@ same `openPdf` and `savePdf` as the rest of the PDF tools, so every failure stil
 names the file. `src/lib/pdfRaster.ts` holds the canvas work, because rendering
 needs pdf.js and a DOM.
 
+### PDF to Excel
+
+The PDF to Excel tool rebuilds a table from the text layer and saves an `.xlsx`
+workbook, with no server in the path. `src/workers/pdfTable.worker.ts` runs
+pdf.js off the main thread and returns only positioned runs of text; parsing a
+long document therefore never freezes the preview. `src/tools/pdfTable.ts` turns
+those runs into rows and columns: nearby baselines share a row, close runs share
+a cell, and column anchors come from the starts of every cell, so a short row
+does not shift the rest of the table. The heuristics are pure functions with
+unit tests.
+
+The preview follows the chosen page and shows the rebuilt grid before anything
+is saved. A page with no text layer is marked scanned and offers **Run OCR**;
+only those pages are rendered and read, capped at 20, because recognition is far
+slower than extraction. OCR uses `tesseract.js` in its own worker, with the
+engine, worker, and English language data served from this app rather than a
+CDN. The bounding boxes are scaled back onto the page and fed through the same
+row and column code, so an OCR page looks like any other page in the workbook.
+
+Export offers one sheet per page or one merged sheet with a Page column.
+`exceljs` is imported only when the visitor downloads, so its size stays out of
+the tool's first paint. The workbook keeps every row; the preview stops at 200
+rows only to stay responsive.
+
+### HTML to PDF
+
+HTML to PDF makes a text-faithful PDF from an HTML file: headings, paragraphs,
+lists, tables as tab-separated lines, and preformatted text. It reuses
+`blocksToPdf` from the Word path, so the two share one renderer and one set of
+limits. CSS, fonts, background images, and columns are not reproduced, because
+the browser has no API for exporting its own layout. For an exact copy the tool
+opens the file in a new tab and calls the browser's print dialog, where **Save as
+PDF** uses the real layout engine. The file is never uploaded either way.
+
+### OCR PDF
+
+`src/tools/ocrPdf.ts` turns a scanned PDF into a searchable one. It first reads
+the existing text layer with the same worker as PDF to Excel, so pages that are
+already digital are left alone. Only pages without text are rendered and read
+with `tesseract.js` in English, capped at the same 20 pages as the spreadsheet
+tool. The recognised words are then drawn invisibly over the original pages with
+`pdf-lib`, compensating for each page's rotation, so the scan looks identical
+but can be searched, selected, and copied. Recognition never leaves the tab; the
+engine and English language data are served from this app.
+
 ### Editing photos
 
 The Photos tab handles one picture at a time, since a crop box and a tilt grip
@@ -219,7 +276,7 @@ billing are deliberately deferred.
 | Colour and fonts | CSS tokens, Inter + Ubuntu Mono bundled | One token set drives both themes; a bundled font looks the same everywhere |
 | Reference design | `generated.html`, adapted honestly | Keeps the familiar PDF-tool layout without fake pricing, reviews, or uploads |
 | Backend later | Node + Fastify | Small, well documented, TypeScript friendly |
-| Heavy jobs later | CLI tools in a container | Do not reimplement LibreOffice or Tesseract |
+| Heavy jobs later | CLI tools in a container | Do not reimplement LibreOffice or non-English OCR |
 | Database | None for now | Add when there is real data worth keeping |
 | Queue (Redis) | None for now | Add when in-process jobs actually hurt |
 | File handling | Process, return, delete | No accounts and no storage means no privacy liability |
@@ -232,6 +289,9 @@ billing are deliberately deferred.
 | gzip | `CompressionStream`, no library | Built into every current browser; also works in Node, so the round trip is unit tested |
 | DOCX reading | `fflate` plus string matching on `word/document.xml` | No new dependency and no DOM, so the parser is unit tested in Node. Styles beyond headings and lists are not needed for text output |
 | DOCX writing | `fflate`, three-part package | Content types, one relationship, one body part. Small enough to be obviously correct, and Word, LibreOffice, and Google Docs open it |
+| PDF table extraction | pdf.js text items in a Web Worker, pure row/column heuristics | Keeps parsing off the main thread and lets the table be tested without a PDF |
+| Excel export | `exceljs`, imported on demand | Writes a real `.xlsx` with column widths and wrapped text; the dynamic import keeps it out of the first paint |
+| PDF OCR | `tesseract.js` in its own worker, assets bundled | Reads scanned pages for PDF to Excel without uploading the file; optional and capped so a scan cannot stall the tab |
 
 ## Known constraints
 
@@ -242,6 +302,10 @@ billing are deliberately deferred.
   Helvetica on A4. Images, tables, columns, and the original fonts are dropped,
   and the UI says so instead of pretending the result is a facsimile. Plain text
   takes the same path to a PDF or a Word file.
+- **HTML to PDF is text-faithful.** It keeps headings, paragraphs, lists, and
+  tables as words, but not CSS, images, or columns. The browser can lay the page
+  out for printing, yet cannot save that layout as a file on its own, so the
+  exact path goes through the print dialog and says so.
 - **Faithful page layout still needs a server.** LibreOffice is the only honest
   way to reproduce a Word document's pages, so that remains the Phase 2 job.
   Do not promise it client-side.
@@ -253,6 +317,11 @@ billing are deliberately deferred.
   all of it runs synchronously on the main thread. A page that would need more
   than 40 megapixels is drawn smaller rather than left to exhaust memory. Raise
   the page limits only with a worker, not by deleting the check.
+- **PDF to Excel reads text in a worker and OCR in another.** Text extraction
+  and table rebuilding therefore stay off the main thread, but OCR is capped at
+  20 scanned pages: recognition is much slower than parsing, and a large scan
+  would keep the visitor waiting with no useful way to stop it. OCR is English
+  only because that is the language file bundled with the app.
 - **Compression rebuilds the pages as pictures.** It makes scanned files smaller
   and makes text stop being selectable. It is not a lossless optimiser, and the
   UI says so before the job starts. If the result is not smaller, the original is
@@ -270,8 +339,10 @@ billing are deliberately deferred.
   such check because it does not keep a second full-size copy.
 - **Decompression is capped at 200 MB of output.** A small `.gz` can expand
   without limit; the reader counts bytes and stops.
-- **OCR, office formats other than DOCX, and faithful DOCX to PDF remain server
-  work.** They are refused in the UI with a reason, not attempted.
+- **OCR beyond English, office formats other than DOCX, and faithful DOCX to
+  PDF remain server work.** They are refused in the UI with a reason, not
+  attempted. The English OCR inside PDF to Excel and the searchable OCR PDF tool
+  are the exceptions, and both run in the browser.
 
 ## Roadmap
 
@@ -283,8 +354,10 @@ billing are deliberately deferred.
   compress/decompress *(done)*, DOCX to HTML, Markdown, and text *(done)*, Word
   to PDF and PDF to Word as text *(done, basic)*, PDF compression *(done,
   rasterised)*, PDF cropping *(done)*, page numbers and watermark *(done)*,
-  PDF to JPG/PNG *(done)*, several photos to one PDF *(done)*.
-- **Phase 2** — server and container for faithful DOCX to PDF, OCR, unlocking, protecting, signing, repairing, and redacting PDFs.
+  PDF to JPG/PNG *(done)*, several photos to one PDF *(done)*, PDF to Excel with
+  optional OCR *(done)*, HTML to PDF *(done, text-faithful)*, searchable OCR PDF
+  *(done, English, 20 pages)*.
+- **Phase 2** — server and container for faithful DOCX to PDF, OCR beyond English, unlocking, protecting, signing, repairing, and redacting PDFs.
 - **Phase 3** — accounts, history, limits, expiry and cleanup.
 - **Phase 4** — remaining features, decided later.
 
@@ -303,7 +376,7 @@ billing are deliberately deferred.
 ## Commands
 
 ```sh
-npm run dev     # local server
+npm run dev     # local server (frontend and PDF API together)
 npm run build   # type-check + production build
 npm run lint    # oxlint
 npm test        # unit tests

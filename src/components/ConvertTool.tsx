@@ -13,18 +13,6 @@ import {
 import { replaceExtension } from '../tools/rename'
 import { formatSize } from '../lib/format'
 
-/** What each output is, said plainly enough to choose between them. */
-const NOTES: Record<TargetFormat, string> = {
-  png: 'Lossless, and transparent areas stay transparent.',
-  jpg: 'No transparency: transparent areas turn white.',
-  webp: 'Small files, and transparency is kept.',
-  pdf: 'Photos get an A4 page each. Word and text become plain paragraphs.',
-  docx: 'The words go into a Word file. Layout and images stay behind.',
-  html: 'The words as a web page.',
-  md: 'The words as Markdown.',
-  txt: 'The words as plain text, with no formatting.',
-}
-
 type Result = { file: File; blob: Blob; name: string }
 
 export function ConvertTool({ initialFiles }: { initialFiles?: File[] }) {
@@ -41,7 +29,6 @@ export function ConvertTool({ initialFiles }: { initialFiles?: File[] }) {
   // and a target that is no longer reachable falls back to the first one.
   const targets = commonTargets(files)
   const target = targets.includes(picked) ? picked : (targets[0] ?? null)
-
   const lossy = target === 'jpg' || target === 'webp'
 
   async function run() {
@@ -179,12 +166,6 @@ export function ConvertTool({ initialFiles }: { initialFiles?: File[] }) {
               {busy ? 'Converting…' : 'Convert'}
             </button>
           </div>
-
-          <p className="mt-3 text-[11px] text-muted">
-            {NOTES[target]}
-            {lossy ? ' Lower quality makes smaller files.' : ''}{' '}
-            A file already in {TARGET_LABELS[target]} is saved as it is.
-          </p>
         </section>
       )}
 
@@ -205,7 +186,7 @@ export function ConvertTool({ initialFiles }: { initialFiles?: File[] }) {
         <section className="border border-line bg-surface">
           <header className="border-b border-line px-4 py-2.5">
             <h2 className="text-xs font-medium text-ink">Converted Results</h2>
-            <p className="font-mono text-[11px] text-faint">
+            <p className="font-mono text-xs text-faint">
               Saved with original basename and the target format extension.
             </p>
           </header>
@@ -220,10 +201,10 @@ export function ConvertTool({ initialFiles }: { initialFiles?: File[] }) {
                       blob={result.file}
                       variant="wide"
                     />
-                    <p className="mt-1 truncate font-mono text-[11px] text-muted">
+                    <p className="mt-1 truncate font-mono text-xs text-muted">
                       {result.file.name}
                     </p>
-                    <p className="font-mono text-[10px] text-faint">
+                    <p className="font-mono text-[12px] text-faint">
                       {formatSize(result.file.size)}
                     </p>
                   </div>
@@ -236,10 +217,10 @@ export function ConvertTool({ initialFiles }: { initialFiles?: File[] }) {
                       blob={result.blob}
                       variant="wide"
                     />
-                    <p className="mt-1 truncate font-mono text-[11px] font-medium text-ink">
+                    <p className="mt-1 truncate font-mono text-xs font-medium text-ink">
                       {result.name}
                     </p>
-                    <p className="font-mono text-[10px] text-faint">
+                    <p className="font-mono text-[12px] text-faint">
                       {formatSize(result.blob.size)}
                     </p>
                   </div>

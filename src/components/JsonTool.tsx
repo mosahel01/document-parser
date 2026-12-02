@@ -174,12 +174,12 @@ export function JsonTool({ initialFiles }: { initialFiles?: File[] }) {
             </svg>
             <span>Syntax Error</span>
             {error.line && error.column && (
-              <span className="font-mono text-[11px]">
+              <span className="font-mono text-xs">
                 (Line {error.line}, Column {error.column})
               </span>
             )}
           </div>
-          <p className="mt-1 font-mono text-[11px] opacity-90">{error.message}</p>
+          <p className="mt-1 font-mono text-xs opacity-90">{error.message}</p>
         </div>
       )}
 
@@ -197,7 +197,7 @@ export function JsonTool({ initialFiles }: { initialFiles?: File[] }) {
               <span className="font-mono text-faint">
                 {formatSize(result.formattedBytes)}
                 {result.formattedBytes !== result.originalBytes && (
-                  <span className="ml-1 text-[10px]">
+                  <span className="ml-1 text-[12px]">
                     ({result.formattedBytes < result.originalBytes ? 'reduced by ' : 'expanded to '}
                     {Math.abs(Math.round(((result.formattedBytes - result.originalBytes) / result.originalBytes) * 100))}%)
                   </span>

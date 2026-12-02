@@ -62,8 +62,14 @@ describe('operationsFor', () => {
       'Crop margins',
       'Page numbers',
       'Watermark',
+      'Sign',
       'Save pages as images',
+      'Turn into a spreadsheet',
+      'OCR scanned pages',
+      'Turn into PowerPoint',
       'Convert',
+      'Unlock',
+      'Redact',
     ])
     expect(operations.map((operation) => operation.tool)).toEqual([
       'organize',
@@ -72,8 +78,14 @@ describe('operationsFor', () => {
       'crop',
       'number',
       'watermark',
+      'signPdf',
       'toImages',
+      'pdfToExcel',
+      'ocrPdf',
+      'pdfToPowerPoint',
       'convert',
+      'unlockPdf',
+      'redactPdf',
     ])
     expect(operations.every((operation) => operation.files.length === 1))
       .toBe(true)
@@ -89,6 +101,19 @@ describe('operationsFor', () => {
     expect(operationsFor(word).map((operation) => operation.tool)).toEqual([
       'convert',
     ])
+  })
+
+  it('offers HTML to PDF for one HTML file and explains the single-file limit', () => {
+    const [one] = groupFiles(named('page.html'))
+    const [two] = groupFiles(named('a.html', 'b.htm'))
+
+    expect(operationsFor(one).map((operation) => operation.tool)).toContain(
+      'htmlToPdf',
+    )
+    expect(operationsFor(two).map((operation) => operation.tool)).not.toContain(
+      'htmlToPdf',
+    )
+    expect(missingActionNote(two)).toContain('one file at a time')
   })
 
   it('offers converting, editing, and a PDF for one photo', () => {

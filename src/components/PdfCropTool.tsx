@@ -94,7 +94,7 @@ export function PdfCropTool({ initialFiles }: { initialFiles?: File[] }) {
                 <p className="truncate text-xs font-medium text-ink">
                   {file.name}
                 </p>
-                <p className="font-mono text-[11px] text-faint">{formatSize(file.size)}</p>
+                <p className="font-mono text-xs text-faint">{formatSize(file.size)}</p>
               </div>
             </div>
             <button
@@ -105,11 +105,6 @@ export function PdfCropTool({ initialFiles }: { initialFiles?: File[] }) {
               Choose another
             </button>
           </div>
-
-          <p className="mt-3 text-xs text-muted">
-            Take a percentage off each side of every page as it is seen, so a
-            sideways scan is trimmed on its visible edges.
-          </p>
 
           <div className="mt-3 flex flex-wrap items-end gap-3">
             {EDGES.map((edge) => (
@@ -156,11 +151,6 @@ export function PdfCropTool({ initialFiles }: { initialFiles?: File[] }) {
               reach 100%.
             </p>
           )}
-
-          <p className="mt-3 text-[11px] text-muted">
-            Cropping changes where each page ends; the removed area is hidden
-            rather than deleted from the file.
-          </p>
         </section>
       )}
 
@@ -175,7 +165,7 @@ export function PdfCropTool({ initialFiles }: { initialFiles?: File[] }) {
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-2.5">
             <div>
               <h2 className="text-xs font-medium text-ink">{preview.name}</h2>
-              <p className="font-mono text-[11px] text-faint">
+              <p className="font-mono text-xs text-faint">
                 {formatSize(preview.blob.size)}
               </p>
             </div>

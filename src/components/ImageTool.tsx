@@ -677,12 +677,6 @@ export function ImageTool({ initialFiles }: { initialFiles?: File[] }) {
             <p className="text-sm text-muted">
               Output: {output.width} × {output.height} px as{' '}
               {format.toUpperCase()}.
-              {crop
-                ? ' The crop is cut from the picture you see.'
-                : ' Drag on the photo to cut out part of it.'}
-              {angle % 90 === 0
-                ? ''
-                : ' A tilt leaves transparent corners in PNG and WebP; JPG fills them white.'}
             </p>
           </div>
         </section>

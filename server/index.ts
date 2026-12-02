@@ -198,74 +198,6 @@ function buildPptx(pages: string[][]): Uint8Array {
   return zipSync(files, { level: 6 })
 }
 
-function buildXlsx(pages: string[][]): Uint8Array {
-  const files: Record<string, Uint8Array> = {}
-  const rows: string[] = []
-  let rowIndex = 1
-
-  pages.forEach((lines, pageIdx) => {
-    rows.push(
-      `<row r="${rowIndex}"><c r="A${rowIndex}" t="inlineStr"><is><t>Page ${pageIdx + 1}</t></is></c></row>`,
-    )
-    rowIndex++
-
-    for (const line of lines) {
-      const cells = line.split(/\s{2,}|\t+/).filter(Boolean)
-      const cellXml = (cells.length > 0 ? cells : [line])
-        .slice(0, 26)
-        .map((cell, colIdx) => {
-          const colLetter = String.fromCharCode(65 + colIdx)
-          return `<c r="${colLetter}${rowIndex}" t="inlineStr"><is><t>${xmlEscape(cell)}</t></is></c>`
-        })
-        .join('')
-      rows.push(`<row r="${rowIndex}">${cellXml}</row>`)
-      rowIndex++
-    }
-  })
-
-  files['[Content_Types].xml'] = strToU8(
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
-  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
-</Types>`,
-  )
-
-  files['_rels/.rels'] = strToU8(
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
-</Relationships>`,
-  )
-
-  files['xl/workbook.xml'] = strToU8(
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-  <sheets>
-    <sheet name="Extracted PDF" sheetId="1" r:id="rId1"/>
-  </sheets>
-</workbook>`,
-  )
-
-  files['xl/_rels/workbook.xml.rels'] = strToU8(
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
-</Relationships>`,
-  )
-
-  files['xl/worksheets/sheet1.xml'] = strToU8(
-    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
-  <sheetData>${rows.join('')}</sheetData>
-</worksheet>`,
-  )
-
-  return zipSync(files, { level: 6 })
-}
-
 app.get('/api/health', async () => ({ ok: true }))
 
 app.post('/api/pdf/unlock', async (req, reply) => {
@@ -439,16 +371,6 @@ app.post('/api/pdf/to-pptx', async (req, reply) => {
   return reply
     .type('application/vnd.openxmlformats-officedocument.presentationml.presentation')
     .send(Buffer.from(pptx))
-})
-
-app.post('/api/pdf/to-xlsx', async (req, reply) => {
-  const { buffer } = await readUpload(req)
-  const pages = await extractPagesText(buffer)
-  const xlsx = buildXlsx(pages)
-
-  return reply
-    .type('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
-    .send(Buffer.from(xlsx))
 })
 
 app.setErrorHandler((error, _req, reply) => {

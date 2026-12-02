@@ -14,10 +14,10 @@ export function FileList({ files, onRemove, onClear }: FileListProps) {
     <section className="overflow-hidden rounded-xl border border-line bg-paper">
       <header className="flex items-center justify-between border-b border-line bg-surface px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-faint">
+          <span className="text-xs font-bold uppercase tracking-[0.08em] text-faint">
             Queued files
           </span>
-          <span className="rounded-full bg-paper px-2 py-0.5 text-[10px] font-semibold text-muted">
+          <span className="rounded-full bg-paper px-2 py-0.5 text-[12px] font-semibold text-muted">
             {files.length}
           </span>
         </div>
@@ -41,7 +41,7 @@ export function FileList({ files, onRemove, onClear }: FileListProps) {
             <span className="min-w-0 flex-1 truncate font-medium text-ink">
               {file.name}
             </span>
-            <span className="shrink-0 text-[11px] text-faint">
+            <span className="shrink-0 text-xs text-faint">
               {formatSize(file.size)}
             </span>
             <button

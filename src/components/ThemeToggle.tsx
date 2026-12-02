@@ -5,14 +5,6 @@ const KEY = 'mergepdf-theme'
 type Theme = 'light' | 'dark' | 'system'
 
 /**
- * Which concrete theme is applied to the page right now.
- */
-function appliedTheme(): 'light' | 'dark' {
-  if (typeof document === 'undefined') return 'light'
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
-}
-
-/**
  * What the user chose, or 'system' if they never stored a preference. The
  * inline script in `index.html` already applied the first paint, so this only
  * reads that decision back.
@@ -46,16 +38,15 @@ function applyTheme(choice: Theme) {
  */
 export function ThemeToggle() {
   const [choice, setChoice] = useState<Theme>(storedPreference)
-  const dark = appliedTheme() === 'dark'
+  const [systemDark, setSystemDark] = useState(prefersDark)
+  const dark = choice === 'dark' || (choice === 'system' && systemDark)
 
   // Follow OS changes when the choice is "system".
   useEffect(() => {
-    if (choice !== 'system') return
     const mq = matchMedia('(prefers-color-scheme: dark)')
     function sync() {
-      applyTheme('system')
-      // Force a re-render so the icon updates.
-      setChoice('system')
+      setSystemDark(mq.matches)
+      if (choice === 'system') applyTheme('system')
     }
     mq.addEventListener('change', sync)
     return () => mq.removeEventListener('change', sync)
@@ -86,50 +77,50 @@ export function ThemeToggle() {
       onClick={cycle}
       aria-label={labels[choice]}
       title={labels[choice]}
-      className="flex size-9 cursor-pointer items-center justify-center rounded-md border border-line bg-paper text-muted transition-colors hover:border-edge hover:bg-surface hover:text-ink"
+      className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-line bg-paper text-muted transition-colors hover:border-edge hover:bg-surface hover:text-ink"
     >
       {choice === 'system' ? (
-        /* monitor icon */
+        /* Auto: half-moon / system contrast icon */
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
           className="size-4"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.6"
+          strokeWidth="2.1"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <rect x="2" y="3" width="20" height="14" />
-          <path d="M8 21h8M12 17v4" />
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none" />
         </svg>
       ) : dark ? (
-        /* sun icon */
+        /* Moon icon */
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
           className="size-4"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
-        </svg>
-      ) : (
-        /* moon icon */
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          className="size-4"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
+          strokeWidth="2.1"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" />
+        </svg>
+      ) : (
+        /* Light bulb icon */
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          className="size-4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M9 18h6M10 22h4M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
         </svg>
       )}
     </button>

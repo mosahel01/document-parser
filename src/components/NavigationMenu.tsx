@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactElement } from 'react'
 export type NavItem = {
   id: string
   label: string
-  desc: string
+  desc?: string
   badge?: string
 }
 
@@ -82,7 +82,7 @@ export function NavigationMenu({
               aria-label={cat.label}
               aria-expanded={isOpen}
               aria-haspopup="true"
-              className={`flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+              className={`group flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-2 text-[13.5px] font-medium transition-all duration-150 ${
                 highlighted
                   ? 'bg-sunk text-ink'
                   : 'text-muted hover:bg-sunk hover:text-ink'
@@ -137,7 +137,7 @@ export function NavigationMenu({
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-semibold text-ink">
+                            <span className="text-[16px] font-semibold text-ink">
                               {item.label}
                             </span>
                             {item.badge && (
@@ -145,9 +145,6 @@ export function NavigationMenu({
                                 {item.badge}
                               </span>
                             )}
-                          </span>
-                          <span className="mt-0.5 block text-[11px] leading-snug text-muted">
-                            {item.desc}
                           </span>
                         </span>
                       </button>

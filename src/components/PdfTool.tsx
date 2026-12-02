@@ -213,12 +213,12 @@ export function PdfTool({
                     >
                       <GripIcon />
                     </button>
-                    <span className="w-5 shrink-0 font-mono text-[11px] text-faint">
+                    <span className="w-5 shrink-0 font-mono text-xs text-faint">
                       {index + 1}.
                     </span>
                     <FilePreview name={file.name} blob={file} />
                     <span className="min-w-0 flex-1 truncate font-medium text-ink">{file.name}</span>
-                    <span className="shrink-0 font-mono text-[11px] text-faint">
+                    <span className="shrink-0 font-mono text-xs text-faint">
                       {formatSize(file.size)}
                     </span>
                     <button
@@ -304,7 +304,7 @@ export function PdfTool({
                     <h2 className="text-xs font-medium text-ink">
                       {splitFile.name}
                     </h2>
-                    <p className="font-mono text-[11px] text-faint">
+                    <p className="font-mono text-xs text-faint">
                       {pageCount} {pageCount === 1 ? 'page' : 'pages'} &bull;{' '}
                       {formatSize(splitFile.size)}
                     </p>
@@ -330,9 +330,8 @@ export function PdfTool({
                 <h2 className="text-xs font-medium text-ink">
                   Extract pages
                 </h2>
-                <p className="mt-1 text-[11px] text-muted">
-                  Page numbers or ranges, separated by commas. Order is kept, so
-                  "3, 1" puts page 3 first.
+                <p className="mt-1 text-xs text-muted">
+                  Page numbers or ranges, separated by commas.
                 </p>
 
                 <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -396,7 +395,7 @@ export function PdfTool({
               <h2 className="text-xs font-medium text-ink">
                 {preview.name}
               </h2>
-              <p className="font-mono text-[11px] text-faint">
+              <p className="font-mono text-xs text-faint">
                 {preview.note} &bull; {formatSize(preview.blob.size)}
               </p>
             </div>
@@ -412,7 +411,7 @@ export function PdfTool({
           </header>
           <div className="p-4">
             <PdfPreview blob={preview.blob} title={preview.name} />
-            <p className="mt-2 text-[11px] text-faint">
+            <p className="mt-2 text-xs text-faint">
               If the frame stays blank, your browser will not show PDFs inline.
               Download it to check.
             </p>

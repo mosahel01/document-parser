@@ -205,12 +205,6 @@ export function ReplaceTool({ initialFiles }: { initialFiles?: File[] }) {
               {busy ? 'Reading…' : 'Preview Changes'}
             </button>
           </div>
-
-          <p className="mt-3 text-[11px] text-muted">
-            Preview checks the text in memory and displays diff context. Nothing is
-            written until you download.
-            {regex ? ' In regex patterns, $1, $2 reference capture groups.' : ''}
-          </p>
         </section>
       )}
 
@@ -233,7 +227,7 @@ export function ReplaceTool({ initialFiles }: { initialFiles?: File[] }) {
             <h2 className="text-xs font-medium text-ink">
               {rows.length} {rows.length === 1 ? 'file' : 'files'} would change
             </h2>
-            <p className="font-mono text-[11px] text-faint">
+            <p className="font-mono text-xs text-faint">
               {rows.length === 0
                 ? 'Nothing to download.'
                 : 'Download updated copies. Originals stay untouched.'}
@@ -251,14 +245,14 @@ export function ReplaceTool({ initialFiles }: { initialFiles?: File[] }) {
               >
                 <FilePreview name={row.name} blob={row.file} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-mono text-[11px] font-medium text-ink">{row.name}</p>
-                  <p className="text-[11px] text-faint">
+                  <p className="truncate font-mono text-xs font-medium text-ink">{row.name}</p>
+                  <p className="text-xs text-faint">
                     {row.count} {row.count === 1 ? 'match' : 'matches'}
                   </p>
                   {row.preview && (
-                    <div className="mt-1 space-y-1 font-mono text-[11px]">
+                    <div className="mt-1 space-y-1 font-mono text-xs">
                       <p className="flex items-baseline gap-2">
-                        <span className="w-10 shrink-0 bg-sunk px-1 py-0.2 text-[9px] font-medium uppercase text-muted border border-line">
+                        <span className="w-10 shrink-0 bg-sunk px-1 py-0.2 text-[11px] font-medium uppercase text-muted border border-line">
                           before
                         </span>
                         <span className="truncate text-muted">
@@ -266,7 +260,7 @@ export function ReplaceTool({ initialFiles }: { initialFiles?: File[] }) {
                         </span>
                       </p>
                       <p className="flex items-baseline gap-2">
-                        <span className="w-10 shrink-0 bg-good-soft px-1 py-0.2 text-[9px] font-medium uppercase text-good border border-line">
+                        <span className="w-10 shrink-0 bg-good-soft px-1 py-0.2 text-[11px] font-medium uppercase text-good border border-line">
                           after
                         </span>
                         <span className="truncate text-good">
@@ -276,7 +270,7 @@ export function ReplaceTool({ initialFiles }: { initialFiles?: File[] }) {
                     </div>
                   )}
                 </div>
-                <span className="shrink-0 font-mono text-[11px] text-faint">
+                <span className="shrink-0 font-mono text-xs text-faint">
                   {formatSize(row.blob.size)}
                 </span>
                 <button

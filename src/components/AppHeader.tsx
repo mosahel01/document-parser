@@ -15,7 +15,7 @@ const searchButton = (onOpenSearch: () => void) => (
   <button
     type="button"
     onClick={onOpenSearch}
-    className="flex cursor-pointer items-center gap-2 rounded-md border border-line bg-paper px-3 py-2 text-xs font-medium text-muted transition-colors hover:border-edge hover:bg-surface hover:text-ink"
+    className="flex w-44 cursor-pointer items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-2 text-left text-[13.5px] font-medium text-muted transition-colors hover:border-edge hover:bg-surface hover:text-ink sm:w-56 lg:w-64"
     title="Search tools (Ctrl+K or ⌘K)"
   >
     <svg
@@ -31,7 +31,7 @@ const searchButton = (onOpenSearch: () => void) => (
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.3-4.3" />
     </svg>
-    <span className="hidden lg:inline">Search</span>
+    <span className="truncate">Search tools…</span>
   </button>
 )
 

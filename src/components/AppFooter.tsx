@@ -29,7 +29,7 @@ function FooterLinks({
 }) {
   return (
     <div className="min-w-0">
-      <h2 className="mb-4 text-[11px] font-bold uppercase tracking-[0.08em] text-white">
+      <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.08em] text-white">
         {title}
       </h2>
       <ul className="space-y-2.5">
@@ -38,7 +38,7 @@ function FooterLinks({
             <button
               type="button"
               onClick={() => onSelectTool(item.id)}
-              className="cursor-pointer text-left text-[13px] text-[#9ca3af] transition-colors hover:text-white"
+              className="cursor-pointer text-left text-[14px] text-[#9ca3af] transition-colors hover:text-white"
             >
               {item.label}
             </button>
@@ -59,7 +59,7 @@ export function AppFooter({ categories, onSelectTool }: AppFooterProps) {
   return (
     <footer className="mt-16 bg-[#111827] pb-8 pt-14 text-[#9ca3af]">
       <div className="mx-auto max-w-[1200px] px-5">
-        <div className="mb-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_repeat(4,1fr)]">
+        <div className="mb-8 grid grid-cols-1 gap-6 sm:mb-12 sm:grid-cols-2 sm:gap-10 lg:grid-cols-[2fr_repeat(4,1fr)]">
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="mb-3 flex items-center gap-2.5">
               <BrandMark className="size-8" />
@@ -68,7 +68,7 @@ export function AppFooter({ categories, onSelectTool }: AppFooterProps) {
             <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-white">
               About Us
             </h3>
-            <p className="mb-5 max-w-xs text-[13px] leading-relaxed">
+            <p className="mb-5 max-w-xs text-[14px] leading-relaxed">
               MergePDF is a fast, everyday document toolkit for PDFs, Word
               files, images, and archives — built to handle common file chores
               cleanly in your browser and on our server.
@@ -110,10 +110,10 @@ export function AppFooter({ categories, onSelectTool }: AppFooterProps) {
           />
 
           <div className="min-w-0">
-            <h2 className="mb-4 text-[11px] font-bold uppercase tracking-[0.08em] text-white">
+            <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.08em] text-white">
               MergePDF
             </h2>
-            <ul className="space-y-2.5 text-[13px]">
+            <ul className="space-y-2.5 text-[14px]">
               <li>
                 <button
                   type="button"
@@ -156,18 +156,10 @@ export function AppFooter({ categories, onSelectTool }: AppFooterProps) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/[0.08] pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 MergePDF · mergepdf.com · All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="flex items-center gap-1.5 rounded-md bg-white/[0.08] px-3 py-1.5 text-[11px] font-semibold">
-              <span className="size-1.5 rounded-full bg-emerald-400" />
-              No uploads
-            </span>
-            <span className="flex items-center gap-1.5 rounded-md bg-white/[0.08] px-3 py-1.5 text-[11px] font-semibold">
-              <span className="size-1.5 rounded-full bg-emerald-400" />
-              100% in-browser
-            </span>
-          </div>
+        <div className="border-t border-white/[0.08] pt-6 text-center">
+          <p className="text-xs font-medium tracking-[0.02em] text-[#9ca3af]">
+            © 2026 MergePDF · All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

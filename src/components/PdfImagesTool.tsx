@@ -122,7 +122,7 @@ export function PdfToImagesTool({ initialFiles }: { initialFiles?: File[] }) {
                 <p className="truncate text-xs font-medium text-ink">
                   {file.name}
                 </p>
-                <p className="font-mono text-[11px] text-faint">{formatSize(file.size)}</p>
+                <p className="font-mono text-xs text-faint">{formatSize(file.size)}</p>
               </div>
             </div>
             <button
@@ -209,11 +209,6 @@ export function PdfToImagesTool({ initialFiles }: { initialFiles?: File[] }) {
               </button>
             )}
           </div>
-
-          <p className="mt-3 text-[11px] text-muted">
-            Each page is drawn as it appears in a viewer. Rotated and cropped
-            pages keep their look.
-          </p>
         </section>
       )}
 
@@ -229,7 +224,7 @@ export function PdfToImagesTool({ initialFiles }: { initialFiles?: File[] }) {
             <h2 className="text-xs font-medium text-ink">
               {rows.length} {rows.length === 1 ? 'image' : 'images'}
             </h2>
-            <p className="font-mono text-[11px] text-faint">
+            <p className="font-mono text-xs text-faint">
               Each page downloads as its own image.
             </p>
           </header>
@@ -248,17 +243,17 @@ export function PdfToImagesTool({ initialFiles }: { initialFiles?: File[] }) {
                   />
                 </div>
                 <div className="border-t border-line bg-surface px-2.5 py-1.5">
-                  <p className="truncate font-mono text-[11px] font-medium text-ink">
+                  <p className="truncate font-mono text-xs font-medium text-ink">
                     {row.name}
                   </p>
                   <div className="flex items-center justify-between gap-2 mt-0.5">
-                    <span className="font-mono text-[10px] text-faint">
+                    <span className="font-mono text-[12px] text-faint">
                       {formatSize(row.image.blob.size)}
                     </span>
                     <button
                       type="button"
                       onClick={() => downloadBlob(row.image.blob, row.name)}
-                      className="border border-line bg-sunk px-1.5 py-0.5 text-[10px] text-muted hover:border-edge hover:text-ink cursor-pointer"
+                      className="border border-line bg-sunk px-1.5 py-0.5 text-[12px] text-muted hover:border-edge hover:text-ink cursor-pointer"
                     >
                       Download
                     </button>
@@ -420,11 +415,6 @@ export function ImagesToPdfTool({ initialFiles }: { initialFiles?: File[] }) {
               Preview PDF
             </button>
           </div>
-
-          <p className="mt-3 text-[11px] text-muted">
-            The photos are placed at their natural aspect ratio inside the margin. Nothing
-            is uploaded.
-          </p>
         </section>
       )}
 
@@ -439,7 +429,7 @@ export function ImagesToPdfTool({ initialFiles }: { initialFiles?: File[] }) {
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-2.5">
             <div>
               <h2 className="text-xs font-medium text-ink">{preview.name}</h2>
-              <p className="font-mono text-[11px] text-faint">
+              <p className="font-mono text-xs text-faint">
                 {files.length} {files.length === 1 ? 'page' : 'pages'} &bull;{' '}
                 {formatSize(preview.blob.size)}
               </p>

@@ -485,7 +485,7 @@ export function PdfPageManager({ initialFiles }: { initialFiles?: File[] }) {
               {/* Three ways to pick pages: click, all, or a typed range. */}
               <div className="space-y-2 rounded-lg border border-line bg-paper p-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-faint">
+                  <span className="text-xs font-bold uppercase tracking-[0.08em] text-faint">
                     Select pages
                   </span>
                   <span className="text-xs text-muted">click any page</span>
@@ -582,10 +582,6 @@ export function PdfPageManager({ initialFiles }: { initialFiles?: File[] }) {
                     <h3 className="text-xs font-semibold text-ink">
                       Crop the selected pages
                     </h3>
-                    <p className="mt-0.5 text-[11px] text-muted">
-                      Percentages are taken from each page as it is seen, so a
-                      sideways page is trimmed on its visible edges.
-                    </p>
                   </div>
                   <div className="flex flex-wrap items-end gap-3">
                     {CROP_EDGES.map((edge) => (
@@ -748,7 +744,7 @@ export function PdfPageManager({ initialFiles }: { initialFiles?: File[] }) {
             {/* A big, live view of the page being worked on. */}
             <aside className="order-first self-start rounded-xl border border-line bg-paper p-3 lg:order-last lg:sticky lg:top-24">
               <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-faint">
+                <span className="text-xs font-bold uppercase tracking-[0.08em] text-faint">
                   Preview
                 </span>
                 {activeSlot && (
@@ -766,7 +762,7 @@ export function PdfPageManager({ initialFiles }: { initialFiles?: File[] }) {
                     crop={activeSlot.crop}
                     large
                   />
-                  <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                  <p className="mt-2 text-xs leading-relaxed text-muted">
                     {activeSlot.turn === 0
                       ? 'Not turned'
                       : `Turned ${activeSlot.turn}° clockwise`}
@@ -775,14 +771,14 @@ export function PdfPageManager({ initialFiles }: { initialFiles?: File[] }) {
                       : ' · not cropped'}
                   </p>
                   {!activeThumb && (
-                    <p className="mt-1 text-[11px] text-faint">
+                    <p className="mt-1 text-xs text-faint">
                       {activeReady
                         ? 'No picture for this page, but the changes still save.'
                         : `Reading ${book.sources[activeSlot.source]?.name ?? 'the file'}…`}
                     </p>
                   )}
                   {selected.size > 1 && (
-                    <p className="mt-1 text-[11px] text-faint">
+                    <p className="mt-1 text-xs text-faint">
                       {selected.size} pages are selected. This preview shows one;
                       every selected page gets the same change.
                     </p>

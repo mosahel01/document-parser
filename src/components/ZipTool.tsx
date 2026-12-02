@@ -189,7 +189,7 @@ export function ZipTool({
                   <h2 className="text-xs font-medium text-ink">
                     {archive.name}
                   </h2>
-                  <p className="font-mono text-[11px] text-muted">
+                  <p className="font-mono text-xs text-muted">
                     {entries.length}{' '}
                     {entries.length === 1 ? 'file' : 'files'} &bull;{' '}
                     Archive: {formatSize(archive.size)} &bull; Extracted: {formatSize(unpackedSize)}
@@ -230,10 +230,10 @@ export function ZipTool({
                                 name={entry.path}
                                 blob={entryBlobs.get(entry.path)}
                               />
-                              <span className="break-all font-mono text-[11px] text-ink">{entry.path}</span>
+                              <span className="break-all font-mono text-xs text-ink">{entry.path}</span>
                             </div>
                           </td>
-                          <td className="shrink-0 px-4 py-2 font-mono text-[11px] text-muted">
+                          <td className="shrink-0 px-4 py-2 font-mono text-xs text-muted">
                             {formatSize(entry.bytes.length)}
                           </td>
                           <td className="px-4 py-2 text-right">

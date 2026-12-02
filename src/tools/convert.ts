@@ -9,6 +9,7 @@ import {
   type DocxBlock,
 } from './docx'
 import { blocksToPdf, docxToPdf } from './docxToPdf'
+import { htmlBlocks } from './htmlToPdf'
 import { pdfToDocx, readPdfParagraphs } from './pdfToDocx'
 
 /** Input formats a browser can normally decode, GIF and SVG included. */
@@ -461,7 +462,13 @@ async function blocksOf(file: File): Promise<DocxBlock[]> {
     return paragraphs.map((text) => ({ text, level: 0, list: false }))
   }
 
-  if (kind === 'text') return textBlocks(await readTextFile(file))
+  if (kind === 'text') {
+    const text = await readTextFile(file)
+    const extension = extensionOf(file.name)
+    return extension === 'html' || extension === 'htm'
+      ? htmlBlocks(text)
+      : textBlocks(text)
+  }
 
   throw new Error(`The browser cannot read ${file.name} as text.`)
 }
@@ -471,7 +478,7 @@ async function pdfFrom(file: File): Promise<Blob> {
 
   if (kind === 'image') return imageToPdf(file)
   if (kind === 'docx') return docxToPdf(file)
-  if (kind === 'text') return blocksToPdf(textBlocks(await readTextFile(file)))
+  if (kind === 'text') return blocksToPdf(await blocksOf(file))
 
   throw new Error(`The browser cannot make a PDF from ${file.name}.`)
 }

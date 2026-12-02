@@ -35,7 +35,7 @@ const FORMATS: { id: Format; label: string; mime: string }[] = [
 ]
 
 const tabClass = (active: boolean) =>
-  `px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+  `px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
     active ? 'bg-hover text-ink shadow-xs' : 'text-muted hover:text-ink'
   }`
 
@@ -46,11 +46,11 @@ function TextSample({ text }: { text: string }) {
 
   return (
     <div>
-      <pre className="max-h-72 overflow-auto whitespace-pre-wrap bg-sunk p-3 font-mono text-xs text-ink">
+      <pre className="max-h-72 overflow-auto whitespace-pre-wrap bg-sunk p-3 font-sans text-sm text-ink">
         {shown}
       </pre>
       {text.length > shown.length && (
-        <p className="mt-1 text-[11px] text-faint">
+        <p className="mt-1 text-xs text-faint">
           Showing the first {PREVIEW_CHARACTERS} characters. The download is the
           whole document.
         </p>
@@ -219,15 +219,15 @@ export function WordTool({
       )}
 
       {source && (
-        <section className="border border-line bg-surface">
-          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-2.5">
+        <section className="bg-surface">
+          <header className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
             <div className="flex min-w-0 items-center gap-3">
               <FilePreview name={source.name} blob={source} />
               <div className="min-w-0">
-                <h2 className="truncate text-xs font-medium text-ink">
+                <h2 className="truncate text-base font-medium text-ink">
                   {outputName(source, mode)}
                 </h2>
-                <p className="font-mono text-[11px] text-faint">
+                <p className="font-sans text-sm text-faint">
                   {source.name} &bull; {formatSize(source.size)}
                 </p>
               </div>
@@ -255,7 +255,7 @@ export function WordTool({
             )}
 
             {mode === 'read' && blocks && blocks.length === 0 && (
-              <p className="text-xs text-muted">
+              <p className="text-sm text-muted">
                 This document has no text, so there is nothing to convert.
               </p>
             )}
@@ -267,7 +267,7 @@ export function WordTool({
             {mode === 'fromPdf' && docx && (
               <div className="space-y-2">
                 <TextSample text={docx.paragraphs.join('\n\n')} />
-                <p className="text-[11px] font-mono text-faint">
+                <p className="text-sm font-sans text-faint">
                   {docx.paragraphs.length}{' '}
                   {docx.paragraphs.length === 1 ? 'paragraph' : 'paragraphs'} found.
                 </p>

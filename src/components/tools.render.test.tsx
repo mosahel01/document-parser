@@ -8,6 +8,9 @@ import { ReplaceTool } from './ReplaceTool'
 import { ConvertTool } from './ConvertTool'
 import { CompressTool } from './CompressTool'
 import { WordTool } from './WordTool'
+import { PdfToExcelTool } from './PdfToExcelTool'
+import { HtmlToPdfTool } from './HtmlToPdfTool'
+import { OcrPdfTool } from './OcrPdfTool'
 
 // No DOM here, so this only proves the first paint of every tool survives an
 // empty file list. That is the crash a visitor would meet before dropping
@@ -21,6 +24,9 @@ describe('first paint', () => {
       ConvertTool,
       CompressTool,
       WordTool,
+      PdfToExcelTool,
+      HtmlToPdfTool,
+      OcrPdfTool,
     ]) {
       expect(renderToString(<Tool />).length).toBeGreaterThan(100)
     }

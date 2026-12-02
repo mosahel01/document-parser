@@ -305,8 +305,6 @@ const catalog: HomeToolItem[] = [
     title: 'OCR PDF',
     category: 'PDF',
     tags: ['pdf', 'extract'],
-    soon: true,
-    badge: 'Soon',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8h10M7 12h6M7 16h8" />
@@ -374,8 +372,6 @@ const catalog: HomeToolItem[] = [
     title: 'Scan to PDF',
     category: 'PDF',
     tags: ['pdf', 'images'],
-    soon: true,
-    badge: 'Soon',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
@@ -388,56 +384,10 @@ const catalog: HomeToolItem[] = [
     title: 'HTML to PDF',
     category: 'Documents',
     tags: ['documents'],
-    soon: true,
-    badge: 'Soon',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-      </svg>
-    ),
-  },
-]
-
-const steps = [
-  {
-    title: 'Drop your file',
-    body: 'Pick a PDF, photo, Word document, text file, or archive. Nothing is uploaded.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-        <polyline points="17 8 12 3 7 8" />
-        <line x1="12" y1="3" x2="12" y2="15" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Choose an action',
-    body: 'The file type decides which tools appear, so nothing is silently ignored.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M4 6h16M4 12h16M4 18h10" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Download the result',
-    body: 'Check the preview, then save the finished file. The original is never changed.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-        <polyline points="7 10 12 15 17 10" />
-        <line x1="12" y1="15" x2="12" y2="3" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Files stay with you',
-    body: 'There is no server copy to delete. Close the tab and nothing remains.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <path d="m9 12 2 2 4-4" />
       </svg>
     ),
   },
@@ -471,7 +421,7 @@ function ActionButton({
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
       </span>
-      <span className="mt-1 text-[11px] leading-snug text-muted">
+      <span className="mt-1 text-xs leading-snug text-muted">
         {operation.hint}
       </span>
     </button>
@@ -495,12 +445,6 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
     return tool.tags.includes(filter)
   })
 
-  const availableCount = catalog.filter((tool) => !tool.soon).length
-
-  function scrollTo(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
-
   /**
    * The main call to action should behave like the reference upload modal:
    * scroll the drop zone into view and open the file picker in the same click.
@@ -517,67 +461,30 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
     <div>
       {/* Hero */}
       <section className="hero-wash border-b border-line/60">
-        <div className="mx-auto max-w-[900px] px-5 pb-10 pt-12 text-center sm:pb-12 sm:pt-16">
-          <span className="mb-5 inline-block rounded-full bg-accent-soft px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-accent">
-            🔒 Private by design — no uploads
-          </span>
-          <h1 className="text-4xl font-extrabold leading-[1.12] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[54px]">
-            Every PDF tool you will
-            <br />
+        <div className="mx-auto max-w-[900px] px-3 py-2.5 text-center sm:px-5 sm:py-6">
+          <h1 className="text-xl font-extrabold leading-[1.15] tracking-[-0.03em] text-ink sm:text-3xl lg:text-[42px]">
+            <span className="inline">Every PDF tool you will </span>
             <span className="text-accent">ever need.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted">
-            Merge, split, compress, convert, rotate, watermark and edit PDFs
-            with just a few clicks — online and entirely in your browser.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <button
-              type="button"
-              onClick={openPicker}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-accent px-7 py-3 text-sm font-bold text-accent-ink transition-colors hover:bg-accent-hover"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="size-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="17 8 12 3 7 8" />
-                <line x1="12" y1="3" x2="12" y2="15" />
-              </svg>
-              Get started
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollTo('tools')}
-              className="inline-flex cursor-pointer items-center rounded-lg border-2 border-accent px-7 py-3 text-sm font-bold text-accent transition-colors hover:bg-accent-soft"
-            >
-              Browse all tools
-            </button>
-          </div>
         </div>
       </section>
 
       {/* File-first drop zone */}
       <section
         id="drop-files"
-        className="scroll-mt-24 border-b border-line bg-surface py-6 sm:py-8"
+        className="scroll-mt-24 border-b border-line bg-surface py-6 sm:py-10"
       >
-        <div className="mx-auto max-w-[1000px] px-5">
-          <div className="rounded-2xl border border-line bg-paper p-3 shadow-[0_1px_3px_rgba(0,0,0,0.08)] sm:p-4">
+        <div className="mx-auto max-w-[1000px] px-3 sm:px-5">
+          <div className="rounded-2xl border border-line bg-paper p-2 shadow-[0_1px_2px_rgba(16,24,40,0.05),0_20px_45px_-28px_rgba(16,24,40,0.35)] sm:p-3">
             <FileDrop
               onFiles={(incoming) => setFiles([...files, ...incoming])}
               label="Drop a file to see what it can become"
-              hint="PDFs, photos, Word documents, text files, or archives. Every action runs on your device."
+              hint="PDFs, photos, Word, text, archives."
+              noWrapHint
             />
 
             {files.length > 0 && (
-              <div className="mt-5 space-y-5">
+              <div className="mt-4 space-y-5 border-t border-line/70 px-1 pt-4 sm:mt-5 sm:px-2 sm:pt-5">
                 <FileList
                   files={files}
                   onRemove={(index) =>
@@ -593,7 +500,7 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
                   return (
                     <section key={group.kind} className="space-y-3">
                       <div className="flex items-center justify-between border-b border-line pb-2">
-                        <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.08em] text-ink">
+                        <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-ink">
                           <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
                           Actions for {group.label}
                         </span>
@@ -625,7 +532,7 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
 
                 {batch.length > 0 && (
                   <section className="space-y-3 border-t border-line pt-5">
-                    <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.08em] text-ink">
+                    <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-ink">
                       <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
                       Actions for the whole batch
                     </span>
@@ -648,9 +555,9 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
 
       {/* Tool directory */}
       <section id="tools" className="scroll-mt-24 pb-20 pt-8">
-        <div className="mx-auto max-w-[1200px] px-5">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-5">
 
-          <div className="mb-9 flex flex-wrap justify-center gap-2">
+          <div className="mb-4 flex flex-wrap justify-center gap-2 sm:mb-6">
             {filters.map((item) => {
               const selected = item.id === filter
               return (
@@ -659,7 +566,7 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
                   type="button"
                   onClick={() => setFilter(item.id)}
                   aria-pressed={selected}
-                  className={`cursor-pointer rounded-full border-[1.5px] px-[18px] py-[8px] text-[13px] font-semibold transition-colors ${
+                  className={`cursor-pointer rounded-full border-[1.5px] px-3 py-1 text-xs font-semibold transition-colors sm:px-[18px] sm:py-[8px] sm:text-[14px] ${
                     selected
                       ? 'border-accent bg-accent text-accent-ink'
                       : 'border-line bg-paper text-muted hover:border-accent hover:text-accent'
@@ -671,7 +578,7 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
             })}
           </div>
 
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] gap-4">
+          <div className="grid grid-cols-3 gap-2 min-[480px]:grid-cols-4 sm:gap-3 lg:grid-cols-6">
             {visibleTools.map((tool) => (
               <ToolCard
                 key={tool.id}
@@ -696,81 +603,31 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="bg-surface py-16 sm:py-20">
-        <div className="mx-auto max-w-[1200px] px-5">
-          <div className="text-center">
-            <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
-              How it works
-            </h2>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted">
-              Process any PDF in a few simple steps — no installation, no
-              sign-up, and no upload.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, index) => (
-              <div key={step.title} className="text-center">
-                <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-accent text-white [&>svg]:size-5">
-                  {step.icon}
-                </div>
-                <div className="mx-auto mb-2 flex size-7 items-center justify-center rounded-full border border-line bg-paper text-xs font-extrabold text-accent">
-                  {index + 1}
-                </div>
-                <h3 className="text-sm font-bold text-ink">{step.title}</h3>
-                <p className="mx-auto mt-1.5 max-w-[230px] text-xs leading-relaxed text-muted">
-                  {step.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="border-y border-line py-14">
-        <div className="mx-auto grid max-w-[1000px] grid-cols-2 gap-8 px-5 text-center md:grid-cols-4">
-          {[
-            { value: String(availableCount), label: 'tools ready to use' },
-            { value: '100%', label: 'processed on your device' },
-            { value: '0', label: 'bytes uploaded' },
-            { value: '$0', label: 'with no account' },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <div className="text-3xl font-extrabold tracking-[-0.03em] text-accent sm:text-5xl">
-                {stat.value}
-              </div>
-              <div className="mt-1.5 text-xs text-muted">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Pricing */}
-      <section className="bg-surface py-16 sm:py-20">
-        <div className="mx-auto max-w-[1100px] px-5">
+      <section className="bg-surface py-8 sm:py-14">
+        <div className="mx-auto max-w-[1100px] px-2.5 sm:px-5">
           <div className="text-center">
-            <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+            <h2 className="text-lg font-extrabold tracking-[-0.03em] text-ink sm:text-3xl">
               Simple, transparent pricing
             </h2>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted">
+            <p className="mx-auto mt-2 hidden max-w-lg text-sm leading-relaxed text-muted sm:block">
               Get started. There is no paid tier today, and the roadmap below
               is clearly marked as planned.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            <div className="relative rounded-2xl border-[1.5px] border-accent bg-paper px-7 py-8 shadow-[0_0_0_3px_rgba(0,81,242,0.10)]">
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.05em] text-white">
+          <div className="mt-5 grid grid-cols-3 gap-2 sm:mt-10 sm:gap-5">
+            <div className="relative rounded-xl border-[1.5px] border-accent bg-paper px-2.5 py-3.5 shadow-[0_0_0_2px_rgba(0,81,242,0.10)] sm:rounded-2xl sm:px-6 sm:py-7">
+              <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.04em] text-white sm:-top-3 sm:px-3.5 sm:py-1 sm:text-[12px]">
                 Browser tools
               </span>
-              <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-muted">
+              <div className="text-[10px] font-bold uppercase tracking-[0.06em] text-muted sm:text-xs">
                 Standard
               </div>
-              <div className="mt-2 flex items-start gap-0.5">
-                <span className="mt-2 text-xl font-bold text-ink">$</span>
-                <span className="text-4xl font-extrabold tracking-[-0.03em] text-ink">0</span>
-                <span className="mt-3 text-sm text-muted">/mo</span>
+              <div className="mt-1 flex items-start gap-0.5 sm:mt-2">
+                <span className="mt-1 text-xs font-bold text-ink sm:mt-2 sm:text-xl">$</span>
+                <span className="text-xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">0</span>
+                <span className="mt-1.5 text-[10px] text-muted sm:mt-3 sm:text-sm">/mo</span>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-muted">
                 Every browser tool, every file. No credit card and no account.
@@ -803,7 +660,7 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
             </div>
 
             <div className="rounded-2xl border-[1.5px] border-line bg-paper px-7 py-8 opacity-90">
-              <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-muted">
+              <div className="text-xs font-bold uppercase tracking-[0.08em] text-muted">
                 Planned
               </div>
               <div className="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ink">
@@ -839,7 +696,7 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
             </div>
 
             <div className="rounded-2xl border-[1.5px] border-line bg-paper px-7 py-8 opacity-90">
-              <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-muted">
+              <div className="text-xs font-bold uppercase tracking-[0.08em] text-muted">
                 Planned
               </div>
               <div className="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ink">
@@ -878,19 +735,19 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
         </div>
       </section>
 
-      {/* Use cases */}
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-[1100px] px-5">
+      {/* Use cases / Reviews slider */}
+      <section className="py-8 sm:py-14">
+        <div className="mx-auto max-w-[1100px] px-2.5 sm:px-5">
           <div className="text-center">
-            <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-4xl">
+            <h2 className="text-lg font-extrabold tracking-[-0.03em] text-ink sm:text-3xl">
               Made for the way you work
             </h2>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted">
+            <p className="mx-auto mt-2 hidden max-w-lg text-sm leading-relaxed text-muted sm:block">
               No invented reviews, just the jobs MergePDF is built to handle
               well.
             </p>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:mt-10 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0">
             {[
               {
                 initials: 'ST',
@@ -916,7 +773,7 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
             ].map((item) => (
               <div
                 key={item.name}
-                className="rounded-2xl border-[1.5px] border-line bg-paper px-6 py-7 transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)]"
+                className="min-w-[85%] snap-center rounded-xl border-[1.5px] border-line bg-paper px-4 py-5 transition-shadow hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] sm:rounded-2xl sm:px-6 sm:py-7 md:min-w-0"
               >
                 <div
                   className="mb-4 flex size-10 items-center justify-center rounded-full text-sm font-bold text-white"
@@ -956,13 +813,6 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
               >
                 Open the toolbox
               </button>
-              <button
-                type="button"
-                onClick={() => scrollTo('tools')}
-                className="cursor-pointer rounded-lg border border-line bg-paper px-6 py-3 text-sm font-bold text-ink transition-colors hover:border-accent hover:text-accent"
-              >
-                Browse all tools
-              </button>
             </div>
           </div>
 
@@ -976,7 +826,7 @@ export function HomeTool({ onStart, onSelectTool, initialFilter }: HomeToolProps
               <div className="flex flex-col items-center justify-center gap-3 rounded-xl bg-gradient-to-br from-accent to-[#4d8bff] px-6 py-12 text-center text-white">
                 <BrandMark className="size-12" />
                 <span className="text-lg font-bold">MergePDF</span>
-                <small className="text-[11px] text-white/80">
+                <small className="text-xs text-white/80">
                   Every PDF tool, in your browser
                 </small>
               </div>

@@ -102,7 +102,7 @@ export function PdfNumberTool({ initialFiles }: { initialFiles?: File[] }) {
                 <p className="truncate text-xs font-medium text-ink">
                   {file.name}
                 </p>
-                <p className="font-mono text-[11px] text-faint">{formatSize(file.size)}</p>
+                <p className="font-mono text-xs text-faint">{formatSize(file.size)}</p>
               </div>
             </div>
             <button
@@ -214,11 +214,6 @@ export function PdfNumberTool({ initialFiles }: { initialFiles?: File[] }) {
               {busy ? 'Numbering…' : 'Preview numbering'}
             </button>
           </div>
-
-          <p className="mt-3 text-[11px] text-muted">
-            Size and margin are in points; 72 points make an inch. The numbers
-            are drawn on top and stay upright on a rotated page.
-          </p>
         </section>
       )}
 
@@ -233,7 +228,7 @@ export function PdfNumberTool({ initialFiles }: { initialFiles?: File[] }) {
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-2.5">
             <div>
               <h2 className="text-xs font-medium text-ink">{preview.name}</h2>
-              <p className="font-mono text-[11px] text-faint">
+              <p className="font-mono text-xs text-faint">
                 {formatSize(preview.blob.size)}
               </p>
             </div>
